@@ -12,10 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dezhi-research"><img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=dezhi-research&amp;custom_title=Research%20Activity%20%C2%B7%20Last%2031%20Days&amp;bg_color=F7FCFF&amp;title_color=193352&amp;color=567089&amp;line=078C86&amp;point=3478C8&amp;area=true&amp;area_color=CBEDE8&amp;border_color=CEE0E9&amp;radius=16&amp;height=250" width="100%" alt="Public GitHub activity over the last 31 days" /></a>
+  <a href="https://github.com/dezhi-research"><img src="https://raw.githubusercontent.com/dezhi-research/dezhi-research/main/assets/activity-light.svg" width="100%" alt="Animated contribution snake over the last 365 days of visible GitHub activity" /></a>
 </p>
 
-<p align="center"><sub><a href="https://github.com/dezhi-research#user-activity-overview">Public contribution activity</a> · activity visualization provided by <a href="https://github.com/Ashutosh00710/github-readme-activity-graph">GitHub Readme Activity Graph</a></sub></p>
+<p align="center"><sub><a href="https://github.com/dezhi-research#user-activity-overview">Contribution activity</a> · generated from GitHub calendar data · <a href="https://github.com/dezhi-research/dezhi-research/actions/workflows/profile-activity.yml">updated daily</a></sub></p>
 
 ## Current Work
 
