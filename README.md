@@ -52,14 +52,6 @@ I am interested in the intersection of **graph representation learning, transfer
   <img alt="Docker" src="https://img.shields.io/badge/Docker-EAF5FF?style=flat-square&logo=docker&logoColor=2496ED" />
 </p>
 
-## Research Philosophy
-
-> Ask a clear question. Build a reproducible baseline. Let the evidence guide the next experiment.
-
-- Read papers and their implementation together.
-- Treat data splits, leakage checks and negative results as part of the research.
-- Build tools that make research more transparent and reproducible.
-
 ---
 
 <details>
