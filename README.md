@@ -4,7 +4,7 @@
 
 <br/>
 
-**Graduate Student · AI & Graph Learning · Open-source Research**
+**AI Research · Graph Learning · Open Source**
 
 [![Graph Learning](https://img.shields.io/badge/Graph%20Learning-0F766E?style=flat-square)](#research-interests)
 [![Domain Adaptation](https://img.shields.io/badge/Domain%20Adaptation-2563EB?style=flat-square)](#research-interests)
@@ -17,7 +17,7 @@
 
 ## About
 
-I am a graduate student exploring **graph representation learning and transfer across distributions**. I am particularly interested in how graph models can learn useful representations across different domains and evolving graph structures.
+I am a student exploring **graph representation learning and transfer across distributions**. I am particularly interested in how graph models can learn useful representations across different domains and evolving graph structures.
 
 I build open-source research tools, reproduce published methods, and work toward experiments that are **transparent, reproducible and scientifically grounded**.
 
@@ -101,7 +101,7 @@ I value experiments that teach us something, including when a proposed method do
 
 ## 中文简介
 
-我是人工智能方向的研究生，主要关注图神经网络、图域适应、跨域推荐系统和动态图学习。我的研究兴趣是跨域知识迁移、图分布偏移下的鲁棒表示学习，以及时序图上的链接预测。
+我的研究兴趣主要包括图神经网络、图域适应、跨域推荐系统和动态图学习。我的研究兴趣是跨域知识迁移、图分布偏移下的鲁棒表示学习，以及时序图上的链接预测。
 
 我希望通过论文复现、开源工程和可重复的实验逐步构建自己的研究能力。
 
