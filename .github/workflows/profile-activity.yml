@@ -1,0 +1,42 @@
+name: Refresh profile activity
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/render_activity.py'
+      - '.github/workflows/profile-activity.yml'
+permissions:
+  contents: read
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.repository == 'dezhi-research/dezhi-research' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render contribution calendar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_LOGIN: dezhi-research
+        run: python3 scripts/render_activity.py
+      - name: Publish only the contribution SVG
+        shell: bash
+        run: |
+          git add -- assets/activity-light.svg
+          if git diff --cached --quiet; then
+            echo "Activity image is already current."
+            exit 0
+          fi
+          test "$(git diff --cached --name-only)" = "assets/activity-light.svg"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update public contribution calendar"
+          git push origin HEAD:main
