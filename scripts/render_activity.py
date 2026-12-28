@@ -66,20 +66,26 @@ def render(days, login):
         longest = max(longest, streak)
     sunday = first - dt.timedelta(days=(first.weekday() + 1) % 7)
     squares = []
+    rows = {row: [] for row in range(7)}
     for day, (count, level) in sorted(days.items()):
         offset = (day - sunday).days
         x, y = 36 + offset // 7 * 19, 118 + offset % 7 * 17
+        rows[offset % 7].append((x + 7.5, y + 6.5))
         color = COLORS.get(level)
         if color is None or count < 0:
             raise ValueError("Invalid contribution value")
         squares.append(f'<rect x="{x}" y="{y}" width="15" height="13" rx="2.5" fill="{color}"><title>{day}: {count} contributions</title></rect>')
+    # Sweep each weekday row in alternate directions: an original snake-like traversal.
+    trail = [point for row, points in rows.items()
+             for point in sorted(points, reverse=bool(row % 2))]
+    path = "M " + " L ".join(f"{x:g} {y:g}" for x, y in trail)
     summary = f"{total:,} contributions, {active} active days, longest streak {longest} days"
     span = f"{first:%Y-%m-%d} — {last:%Y-%m-%d} (UTC)"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="294" viewBox="0 0 1100 294" role="img" aria-labelledby="title desc">
 <title id="title">Public GitHub activity — {escape(login)}</title>
-<desc id="desc">{escape(summary)}; {escape(span)}. Moving scan highlights the calendar without changing data.</desc>
+<desc id="desc">{escape(summary)}; {escape(span)}. An animated teal and violet snake traverses real calendar cells without changing the underlying counts.</desc>
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#F7FCFF"/><stop offset="1" stop-color="#F3FAF8"/></linearGradient>
-<style>@media(prefers-reduced-motion:reduce){{.scan{{display:none}}}}</style></defs>
+<style>@media(prefers-reduced-motion:reduce){{.snake{{display:none}}}}</style></defs>
 <rect x=".5" y=".5" width="1099" height="293" rx="16" fill="url(#bg)" stroke="#CEE0E9"/>
 <g font-family="Arial, Helvetica, sans-serif" fill="#193352">
 <text x="34" y="37" font-size="17" font-weight="700">Research activity</text>
@@ -89,7 +95,17 @@ def render(days, login):
 <text x="555" y="79" font-size="30" font-weight="700" fill="#7E66C5">{longest}</text><text x="555" y="99" font-size="12" fill="#567089">longest streak · days</text>
 </g>
 {''.join(squares)}
-<rect class="scan" x="30" y="112" width="24" height="124" rx="4" fill="#79D3CE" fill-opacity=".13" stroke="#079C93" stroke-opacity=".5"><animate attributeName="x" values="30;1025;30" dur="18s" repeatCount="indefinite"/></rect>
+<g class="snake">
+  <path d="{path}" pathLength="1000" fill="none" stroke="#7E66C5" stroke-opacity=".85" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="25 975" stroke-dashoffset="25">
+    <animate attributeName="stroke-dashoffset" values="25;-975" dur="36s" repeatCount="indefinite"/>
+  </path>
+  <path d="{path}" pathLength="1000" fill="none" stroke="#42B6AE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="13 987" stroke-dashoffset="13">
+    <animate attributeName="stroke-dashoffset" values="13;-987" dur="36s" repeatCount="indefinite"/>
+  </path>
+  <circle r="6" fill="#FFFFFF" stroke="#078C86" stroke-width="2.5">
+    <animateMotion path="{path}" dur="36s" repeatCount="indefinite"/>
+  </circle>
+</g>
 <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#567089">
 <text x="34" y="266">Visible contribution-calendar data · refreshed daily</text>
 <text x="858" y="266">Less</text>
