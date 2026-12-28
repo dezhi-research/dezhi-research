@@ -65,6 +65,10 @@ I am interested in the intersection of **graph representation learning, transfer
 <details>
 <summary><strong>中文简介 · About me in Chinese</strong></summary>
 
-你好，我是**杨德智（Dezhi Yang）**，主要关注图神经网络、图域适应、跨域推荐系统与动态图学习。我希望通过论文复现、开源工程以及可重复实验，探索跨图、跨域和跨时间的知识迁移。
+你好，我是**杨德智（Dezhi Yang）**，一名专注于人工智能与图机器学习的研究者，主要研究兴趣包括图神经网络（GNN）、图域适应（GDA）、跨域推荐系统（CDR）以及动态图学习（Temporal Graph Learning）。我尤其关注分布偏移下的图表示学习、跨域知识迁移、负迁移缓解与时序链接预测，致力于探索模型在复杂、动态和异构环境中的泛化能力。
+
+目前，我积极参与 PyGDA 开源项目的模型复现与集成，同时独立开发 GraphShift-Lab 和 ResearchGraph AI 等科研工具，希望通过理论研究、工程实践与可重复实验相结合的方式，将学术思想转化为具有实际价值的开源成果。我相信，严谨的科研不仅在于提出新的方法，更在于发现有价值的问题、理解模型背后的机制，并通过可靠的实验证据验证假设。
+
+**保持好奇，独立思考，以研究探索未知，以开源分享价值。**
 
 </details>
