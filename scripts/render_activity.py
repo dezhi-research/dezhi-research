@@ -7,6 +7,7 @@ No private repository names, commit messages, or individual event details are sa
 from __future__ import annotations
 import datetime as dt
 import json
+import math
 import os
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -79,6 +80,10 @@ def render(days, login):
     trail = [point for row, points in rows.items()
              for point in sorted(points, reverse=bool(row % 2))]
     path = "M " + " L ".join(f"{x:g} {y:g}" for x, y in trail)
+    x0, y0 = trail[0]
+    relative_path = "M " + " L ".join(f"{x-x0:g} {y-y0:g}" for x, y in trail)
+    length = sum(math.hypot(x2-x1, y2-y1) for (x1,y1),(x2,y2) in zip(trail, trail[1:]))
+    tail, inner = length * 0.025, length * 0.013
     summary = f"{total:,} contributions, {active} active days, longest streak {longest} days"
     span = f"{first:%Y-%m-%d} — {last:%Y-%m-%d} (UTC)"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="294" viewBox="0 0 1100 294" role="img" aria-labelledby="title desc">
@@ -96,14 +101,14 @@ def render(days, login):
 </g>
 {''.join(squares)}
 <g class="snake">
-  <path d="{path}" pathLength="1000" fill="none" stroke="#7E66C5" stroke-opacity=".85" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="25 975" stroke-dashoffset="25">
-    <animate attributeName="stroke-dashoffset" values="25;-975" dur="36s" repeatCount="indefinite"/>
+  <path d="{path}" fill="none" stroke="#7E66C5" stroke-opacity=".85" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="{tail:.4f} {length+1:.4f}" stroke-dashoffset="{tail:.4f}">
+    <animate attributeName="stroke-dashoffset" values="{tail:.4f};{tail-length:.4f}" dur="36s" repeatCount="indefinite"/>
   </path>
-  <path d="{path}" pathLength="1000" fill="none" stroke="#42B6AE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="13 987" stroke-dashoffset="13">
-    <animate attributeName="stroke-dashoffset" values="13;-987" dur="36s" repeatCount="indefinite"/>
+  <path d="{path}" fill="none" stroke="#42B6AE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="{inner:.4f} {length+1:.4f}" stroke-dashoffset="{inner:.4f}">
+    <animate attributeName="stroke-dashoffset" values="{inner:.4f};{inner-length:.4f}" dur="36s" repeatCount="indefinite"/>
   </path>
-  <circle r="6" fill="#FFFFFF" stroke="#078C86" stroke-width="2.5">
-    <animateMotion path="{path}" dur="36s" repeatCount="indefinite"/>
+  <circle cx="{x0:g}" cy="{y0:g}" r="6" fill="#FFFFFF" stroke="#078C86" stroke-width="2.5">
+    <animateMotion path="{relative_path}" dur="36s" repeatCount="indefinite"/>
   </circle>
 </g>
 <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#567089">
