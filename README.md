@@ -19,9 +19,9 @@
 
 ## Current Work
 
+- **PyGDA** — reproducing and integrating graph domain adaptation methods in [my fork](https://github.com/dezhi-research/pygda) of the open-source [PyGDA library](https://github.com/pygda-team/pygda).
 - **GraphShift-Lab** — [an interactive graph distribution shift laboratory](https://github.com/dezhi-research/GraphShift-Lab) for exploring graph domain adaptation, temporal link prediction, controlled interventions, and reproducible experiments.
 - **ResearchGraph AI** — [an explainable research discovery workbench](https://github.com/dezhi-research/ResearchGraph-AI-Public) that helps turn new arXiv papers into ranked reading lists and connected research topics.
-- **PyGDA** — reproducing and integrating graph domain adaptation methods in [my fork](https://github.com/dezhi-research/pygda) of the open-source [PyGDA library](https://github.com/pygda-team/pygda).
 - **Cross-domain recommendation** — investigating how preference transfer can generalize to different domains while mitigating negative transfer.
 
 ## Research Interests
