@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/hero-light-mobile.svg" />
-    <img src="assets/hero-light.svg" width="100%" alt="杨德智 (Dezhi Yang). AI research, graph learning and open source. Animated illustration of graph domain transfer." />
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/dezhi-research/dezhi-research/main/assets/hero-light-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/dezhi-research/dezhi-research/main/assets/hero-light.svg" width="100%" alt="杨德智 (Dezhi Yang). AI research, graph learning and open source. Animated illustration of graph domain transfer." />
   </picture>
 </p>
 
